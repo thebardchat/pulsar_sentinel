@@ -1,6 +1,6 @@
 # STATUS — thebardchat/pulsar_sentinel
 
-_Last updated: 2026-09-28 (America/Chicago) by Release manager_
+_Last updated: 2026-11-30 (America/Chicago) by Release manager_
 
 ## Snapshot
 
@@ -9,40 +9,44 @@ _Last updated: 2026-09-28 (America/Chicago) by Release manager_
 | Open PRs | 0 |
 | Blocked PRs | 0 |
 | Ready PRs awaiting human merge | 0 |
-| Days since last `main` merge | **4** (last: 2026-09-23, #13 → `63b6f4a7`) |
-| CI health (`main` tip `63b6f4a7`) | Healthy — `test (3.12)` + `test (3.13)` + `docker-build` success; pages build/deploy/report/notify success |
+| Days since last `main` merge | **61** (stale; last: 2026-09-30, #20 → `dec968ad`) |
+| CI health (`main` tip `dec968ad`) | Tests healthy — `test (3.12)` + `test (3.13)` + `docker-build` success; pages build/deploy/report success. **Discord Push Notification (`notify`) failed** on tip ([run 36764564070](https://github.com/thebardchat/pulsar_sentinel/actions/runs/36764564070)); unchanged since 2026-09-30. |
 | Open audit issues | 0 |
 
-## Week of 2026-09-22 → 2026-09-28 (America/Chicago)
+## Week of 2026-11-23 → 2026-11-30 (America/Chicago)
 
-Meaningful gate activity on **2026-09-23** (board quiet since). Human merges by `thebardchat`; Release manager did not merge.
+No PRs opened, merged, or closed. No new commits on `main`. No audit issues opened or closed. No ready-notify. Board quiet since 2026-09-30.
 
-### Merged to `main` (locked stack + follow-ons)
+`STATUS.md` on `main` is still the 2026-09-28 snapshot and still omits the 2026-09-28 afternoon / 2026-09-30 merges below. The 2026-11-23 draft PR was not opened (GitHub write 403).
+
+## Catch-up since last snapshot (2026-09-28 → 2026-09-30)
+
+Human merges by `thebardchat`; Release manager did not merge. No reviews were recorded on these PRs.
 
 | Order | PR | Topic | Merge SHA (short) |
 |------:|----|--------|-------------------|
-| 1 | [#9](https://github.com/thebardchat/pulsar_sentinel/pull/9) | plumbing: ruff baseline for `src/` | `087a24f4` |
-| 2 | [#11](https://github.com/thebardchat/pulsar_sentinel/pull/11) | plumbing: cov-fail-under 80→40 (pytest red waived through this PR only) | `9dc47308` |
-| 3 | [#10](https://github.com/thebardchat/pulsar_sentinel/pull/10) | draft: PTS/ASR test integrity (clears pytest) | `be9f0473` |
-| 4 | [#6](https://github.com/thebardchat/pulsar_sentinel/pull/6) | draft: ML-KEM 90-day key rotation | `957279c9` |
-| 5 | [#8](https://github.com/thebardchat/pulsar_sentinel/pull/8) | docs: sync key rotation with #6 | `b596a9e0` |
-| — | [#12](https://github.com/thebardchat/pulsar_sentinel/pull/12) | plumbing/security: fail-closed `PULSAR_SERVICE_KEY` (audit #7) | `12cf9be0` |
-| — | [#13](https://github.com/thebardchat/pulsar_sentinel/pull/13) | docs: sync fail-closed service key with #12 | `63b6f4a7` |
-
-Preferred merge order `#9 → #11 → #10 → #6 → #8` completed; #12/#13 closed the service-key audit path.
+| 1 | [#14](https://github.com/thebardchat/pulsar_sentinel/pull/14) | docs: weekly STATUS.md snapshot 2026-09-28 | `87e510b2` |
+| 2 | [#15](https://github.com/thebardchat/pulsar_sentinel/pull/15) | fix(agent): fail-closed `SENTINEL_KEY` (drop public default) | `ccfb2bba` |
+| 3 | [#17](https://github.com/thebardchat/pulsar_sentinel/pull/17) | docs: security diagnostic report + stale cluster facts | `ab324691` |
+| 4 | [#16](https://github.com/thebardchat/pulsar_sentinel/pull/16) | docs: sync agent fail-closed `SENTINEL_KEY` with #15 | `214e60ba` |
+| 5 | [#18](https://github.com/thebardchat/pulsar_sentinel/pull/18) | docs: animated how-it-works demo in README | `4e4b4809` |
+| 6 | [#19](https://github.com/thebardchat/pulsar_sentinel/pull/19) | docs: add "How Pulsar Sentinel Works" section | `3e12eadb` |
+| 7 | [#21](https://github.com/thebardchat/pulsar_sentinel/pull/21) | docs: remove animated walkthrough section | `d1ca4765` |
+| 8 | [#20](https://github.com/thebardchat/pulsar_sentinel/pull/20) | docs: add how-it-works visual to README | `dec968ad` |
 
 ### Ready-notify outcomes
 
-- Stack PRs were converted draft→ready after Guru plumbing APPROVED (COMMENT accepted where required) and Pulsar crypto gate (N/A or COMMENTED Crypto APPROVED on author-account PRs); user merged each ready PR.
-- Tip CI after #13 stayed green; no further ready PR; no open-gate notify after the stack cleared.
+- No ready PR and no open gate after #20; no ready-notify since then.
+- #15 (application fix) and later docs PRs were merged without Guru plumbing or Pulsar crypto reviews on the PR. #15 merged about one minute after opening; #19 merged in 11 seconds.
 
 ### Audit gates
 
-- [#7](https://github.com/thebardchat/pulsar_sentinel/issues/7) `[audit]` CRITICAL hardcoded default `PULSAR_SERVICE_KEY` — **closed** 2026-09-23 after #12 merged (docs follow-on #13).
+- No new `[audit]` issues. [#7](https://github.com/thebardchat/pulsar_sentinel/issues/7) remains **closed** (2026-09-23, after #12).
+- #15 closed the node-agent public-default `SENTINEL_KEY` gap that followed #12's server fail-closed change; it was not an open audit-tagged issue.
 
 ### Open PRs / open audits
 
-None.
+None. Last `main` merge and last CI run are both **61 days** stale (threshold: 7 days).
 
 ## Notes
 
